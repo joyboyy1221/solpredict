@@ -1,0 +1,12 @@
+{
+  "name": "solpredict",
+  "description": "Decentralized prediction pools on Solana",
+  "version": "1.0.0",
+  "author": "HAIDER ali",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joyboyy1221/solpredict"
+  }
+}
+
