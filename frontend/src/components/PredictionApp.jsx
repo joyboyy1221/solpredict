@@ -28,6 +28,7 @@ import {
   PixelSword,
 } from './PixelSprites';
 import { ParticleCanvas } from './ParticleCanvas';
+import { CrashGame } from './CrashGame';
 
 // Seed pools
 const SEED_POOLS = [
@@ -100,7 +101,7 @@ export function PredictionApp() {
   });
   const [txToast, setTxToast] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState('pools');
+  const [activeTab, setActiveTab] = useState('crash');
   const [muted, setMuted] = useState(isMuted());
   const [coinBursts, setCoinBursts] = useState([]);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
@@ -384,6 +385,14 @@ export function PredictionApp() {
         {/* Tabs */}
         <div className="tab-bar">
           <button
+            className={`tab-btn ${activeTab === 'crash' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('crash'); onClick(); }}
+            onMouseEnter={onHover}
+          >
+            <PixelLightning size={14} color={activeTab === 'crash' ? '#ffcc00' : '#ffcc00'} />
+            Crash
+          </button>
+          <button
             className={`tab-btn ${activeTab === 'pools' ? 'active' : ''}`}
             onClick={() => { setActiveTab('pools'); onClick(); }}
             onMouseEnter={onHover}
@@ -408,6 +417,9 @@ export function PredictionApp() {
             My Quests
           </button>
         </div>
+
+        {/* Crash Game */}
+        {activeTab === 'crash' && <CrashGame />}
 
         {/* Active Pools */}
         {activeTab === 'pools' && (

@@ -140,3 +140,4 @@ export function PixelSword({ size = 24, color = '#f4f1ea' }) {
     </svg>
   );
 }
+

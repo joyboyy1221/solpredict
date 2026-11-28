@@ -781,3 +781,307 @@ select.form-input {
   border: 2px solid var(--midnight);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+
+/* ══════════════════════════════════════════════
+   CRASH GAME
+   ══════════════════════════════════════════════ */
+
+/* XP Bar */
+.xp-bar-container {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: var(--slate);
+  border: var(--px) solid var(--border);
+  border-radius: 0;
+  clip-path: polygon(
+    var(--px) 0%, calc(100% - var(--px)) 0%,
+    100% var(--px), 100% calc(100% - var(--px)),
+    calc(100% - var(--px)) 100%, var(--px) 100%,
+    0% calc(100% - var(--px)), 0% var(--px)
+  );
+}
+
+.xp-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.xp-level {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255,204,0,0.3);
+}
+
+.xp-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--cream-dim);
+}
+
+.streak-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--crimson);
+  margin-left: auto;
+  animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.xp-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--midnight);
+  border: 2px solid var(--border);
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--emerald));
+  transition: width 0.5s ease;
+}
+
+/* Crash Arena */
+.crash-arena {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .crash-arena { grid-template-columns: 1fr; }
+}
+
+.crash-graph-wrap {
+  background: var(--slate);
+  border: var(--px) solid var(--border);
+  border-radius: 0;
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  clip-path: polygon(
+    var(--px) 0%, calc(100% - var(--px)) 0%,
+    100% var(--px), 100% calc(100% - var(--px)),
+    calc(100% - var(--px)) 100%, var(--px) 100%,
+    0% calc(100% - var(--px)), 0% var(--px)
+  );
+}
+
+.crash-canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.crash-multiplier {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.live-mult {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 48px;
+  text-shadow: 3px 3px 0 #0d1021, 0 0 30px currentColor;
+  animation: multPulse 0.5s ease infinite;
+}
+
+@keyframes multPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.crash-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 28px;
+  color: var(--crimson);
+  text-shadow: 3px 3px 0 #0d1021;
+  animation: crashShake 0.3s ease;
+}
+
+@keyframes crashShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.crash-at {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 20px;
+  margin-top: 4px;
+  text-shadow: 2px 2px 0 #0d1021;
+}
+
+.cashout-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  color: var(--emerald);
+  text-shadow: 2px 2px 0 #0d1021;
+}
+
+.profit-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: var(--gold);
+  margin-top: 6px;
+  text-shadow: 2px 2px 0 #0d1021;
+  animation: coinBurst 0.5s ease;
+}
+
+.idle-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: var(--cream-dim);
+  text-shadow: 2px 2px 0 #0d1021;
+}
+
+/* Controls Panel */
+.crash-controls {
+  background: var(--slate);
+  border: var(--px) solid var(--border);
+  border-radius: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  clip-path: polygon(
+    var(--px) 0%, calc(100% - var(--px)) 0%,
+    100% var(--px), 100% calc(100% - var(--px)),
+    calc(100% - var(--px)) 100%, var(--px) 100%,
+    0% calc(100% - var(--px)), 0% var(--px)
+  );
+}
+
+.bet-input-group label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--cream-dim);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.bet-row {
+  display: flex;
+  gap: 4px;
+}
+
+.bet-input {
+  flex: 1;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 12px !important;
+  text-align: center;
+}
+
+.quick-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  padding: 8px 6px;
+  background: var(--midnight);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  color: var(--cream-dim);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.quick-btn:hover { border-color: var(--gold); color: var(--gold); }
+.quick-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.cashout-btn {
+  background: var(--crimson) !important;
+  box-shadow: 0 4px 0 0 #cc2233 !important;
+  font-size: 11px !important;
+  padding: 16px !important;
+  animation: cashoutPulse 0.6s ease infinite;
+}
+.cashout-btn:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 0 0 0 #cc2233 !important;
+  animation: none;
+}
+
+@keyframes cashoutPulse {
+  0%, 100% { box-shadow: 0 4px 0 0 #cc2233, 0 0 0 0 rgba(255,71,87,0); }
+  50% { box-shadow: 0 4px 0 0 #cc2233, 0 0 20px 4px rgba(255,71,87,0.3); }
+}
+
+.cashout-amount {
+  display: block;
+  font-size: 8px;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.start-btn {
+  font-size: 12px !important;
+  padding: 16px !important;
+}
+
+.round-info {
+  text-align: center;
+  padding: 4px;
+}
+
+/* History */
+.crash-history {
+  background: var(--slate);
+  border: var(--px) solid var(--border);
+  border-radius: 0;
+  padding: 14px;
+  margin-bottom: 20px;
+  clip-path: polygon(
+    var(--px) 0%, calc(100% - var(--px)) 0%,
+    100% var(--px), 100% calc(100% - var(--px)),
+    calc(100% - var(--px)) 100%, var(--px) 100%,
+    0% calc(100% - var(--px)), 0% var(--px)
+  );
+}
+
+.history-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--cream-dim);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.history-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.history-chip {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 6px 10px;
+  border-radius: 0;
+  border: 2px solid;
+}
+
+.history-chip.win {
+  background: var(--emerald-dim);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.history-chip.loss {
+  background: var(--crimson-dim);
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
